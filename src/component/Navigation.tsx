@@ -9,7 +9,6 @@ const links = [
   { href: '/',        label: 'Home' },
   { href: '/about',   label: 'About' },
   { href: '/resume',  label: 'Resume' },
-  { href: '/connect', label: 'Connect' },
 ]
 
 export default function Navigation() {

@@ -47,3 +47,5 @@ yarn-error.log*
 # Deployment
 .vercel
 CLAUDE.md
+# macOS
+.DS_Store

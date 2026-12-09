@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@plugin "@tailwindcss/typography";
 
 :root {
   --background: #fafaf9;
@@ -12,15 +13,47 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #1c1917;
-    --foreground: #f5f5f4;
-  }
-}
-
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+}
+
+/* Print styles for the resume page (Cmd+P / Save as PDF) */
+@page {
+  size: letter;
+  margin: 0.45in;
+}
+
+@media print {
+  body > nav,
+  body > footer {
+    display: none;
+  }
+  body,
+  .resume {
+    background: #fff;
+    font-size: 10.5px;
+  }
+  .resume > div {
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+  .resume h1 { font-size: 26px; margin-bottom: 2px; }
+  .resume h2 { font-size: 15px; margin-bottom: 8px; padding-bottom: 2px; }
+  .resume h3 { font-size: 12px; }
+  .resume p, .resume li, .resume span { font-size: 10.5px; line-height: 1.35; }
+  .resume .text-lg { font-size: inherit; }
+  .resume .text-2xl { font-size: 14px; }
+  .resume section { margin-bottom: 10px; }
+  .resume .mb-12 { margin-bottom: 10px; }
+  .resume .mb-8, .resume .mb-6 { margin-bottom: 6px; }
+  .resume .space-y-8 > * + * { margin-top: 10px; }
+  .resume .space-y-6 > * + * { margin-top: 6px; }
+  .resume .gap-2 { gap: 3px; }
+  .resume .gap-4 { gap: 6px; }
+  .resume .py-0\.5 { padding-top: 0; padding-bottom: 0; }
+  .resume .mt-6 { margin-top: 4px; }
+  .resume ul { margin-top: 2px; }
+  .resume .bg-white { border: 0; padding: 0; }
 }
