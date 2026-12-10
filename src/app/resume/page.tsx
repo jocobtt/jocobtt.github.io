@@ -1,7 +1,7 @@
 // src/app/resume/page.tsx
 export default function Resume() {
   return (
-    <div className="bg-stone-50 min-h-screen">
+    <div className="resume bg-stone-50 min-h-screen">
       <div className="container mx-auto px-4 py-12">
         <div className="max-w-4xl mx-auto">
           {/* Header */}
@@ -15,7 +15,7 @@ export default function Resume() {
               Active Secret Security Clearance
             </div>
             <div className="text-stone-600 space-y-2">
-              <p>Arlington, VA</p>
+              <p>Vienna, VA</p>
               <div className="flex flex-wrap justify-center gap-4 text-sm">
                 <a
                   href="mailto:jacob.braswell00@gmail.com"
@@ -46,7 +46,7 @@ export default function Resume() {
             <a
               href="/Jacob_Braswell_Resume.pdf"
               download
-              className="inline-flex items-center gap-2 mt-6 bg-amber-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-amber-700 transition-colors"
+              className="print:hidden inline-flex items-center gap-2 mt-6 bg-amber-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-amber-700 transition-colors"
             >
               <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
@@ -54,6 +54,13 @@ export default function Resume() {
               Download PDF
             </a>
           </div>
+
+          {/* Summary */}
+          <p className="text-lg text-stone-700 leading-relaxed mb-12 text-center max-w-3xl mx-auto">
+            Staff AI Engineer building production AI systems: multi-agent workflows, RAG, LLM evaluation, and
+            interpretability for federal customers. I own the full lifecycle, from model internals and GPU serving
+            (CUDA and ROCm) to secure, GitOps-managed delivery on air-gapped and AWS GovCloud Kubernetes.
+          </p>
 
           {/* Experience Section */}
           <section className="mb-12">
@@ -64,79 +71,77 @@ export default function Resume() {
             <div className="space-y-8">
               <div className="border-l-4 border-amber-500 pl-6">
                 <h3 className="text-xl font-bold text-stone-900">
-                  Seekr — <span className="text-amber-700">Staff AI Engineer</span>
+                  Seekr · <span className="text-amber-700">Staff AI Engineer</span>
                 </h3>
-                <p className="text-stone-500 italic mb-1">January 2026 – Present</p>
-                <p className="text-stone-500 text-sm mb-3">Security Clearance: Secret (Active)</p>
-                <ul className="text-stone-700 space-y-2">
-                  <li>• Lead AI/ML Platform Architect across federal defense and intelligence initiatives; own end-to-end productionalization and lifecycle management for sovereign, air-gapped, FIPS-compliant Next.js, FastAPI, PyTorch, and OpenSearch platforms on Kubernetes</li>
-                  <li>• Engineered a Sovereign AI Redaction &amp; FOIA Platform (SQLModel, pydantic-ai, K8s/Helm) uniting Named Entity Recognition and fine-tuned LLM extraction with an OpenSearch semantic consistency layer to guarantee zero-variance redaction across massive document sets</li>
-                  <li>• Architected a Mechanistic Interpretability &amp; Fine-Tuning Platform (PyTorch/FastAPI) for LLM steering-prefix training, activation collection via forward hooks, and jailbreak detection — with GPU autoscaling across NVIDIA CUDA and AMD ROCm and quantization fallbacks to prevent OOM failures during large model loads</li>
-                  <li>• Built an Agentic Maritime Intelligence Platform fusing real-time acoustic/sonar sensor feeds with a geospatial knowledge graph, training vessel-classification models, Bayesian path-prediction algorithms, and an agentic feedback loop with LLM-driven explainability panels for analyst corrections</li>
+                <p className="text-stone-500 italic mb-3">January 2026 – Present</p>
+                <ul className="text-stone-700 space-y-2 list-disc pl-5 marker:text-stone-400">
+                  <li>Built a mechanistic-interpretability and adversarial-testing platform for open-weight LLMs (PyTorch, FastAPI, React): activation capture and steering, refusal-direction analysis, and jailbreak assessment; made it portable across NVIDIA CUDA and AMD ROCm with int8/int4 loading and an S3-backed model cache on Kubernetes</li>
+                  <li>Led a production FOIA redaction platform for a federal customer, combining LLM, NER, and rule-based candidates with confidence scoring and a reviewer-feedback loop; delivered with FIPS/Chainguard images, multi-tenant isolation, and AI-governance documentation</li>
+                  <li>Built a production enterprise policy RAG assistant on a custom multi-provider tool-calling agent harness (SeekrFlow, AWS Bedrock): OpenSearch hybrid retrieval, reranking, citation grounding, LLM-as-judge evaluation, and an NLI-based attribution scorer for explainability</li>
+                  <li>Designed multi-agent systems with human-in-the-loop feedback and explainability: a maritime platform fusing passive acoustic detections with AIS traffic to flag AIS-dark vessels, and a financial compliance-review system with an orchestrator, five specialist agents, and guardrails that verify cited rule IDs</li>
+                  <li>Ran GitOps (Kustomize, Helm, ArgoCD) for 13 production AI applications across multiple clouds, with air-gapped promotion through GitLab CI; contributed agentic evaluators (NIST AI RMF) to an AI model-vetting platform</li>
                 </ul>
               </div>
 
               <div className="border-l-4 border-amber-500 pl-6">
                 <h3 className="text-xl font-bold text-stone-900">
-                  Booz Allen Hamilton — <span className="text-amber-700">MLOps Engineer</span>
+                  Booz Allen Hamilton · <span className="text-amber-700">MLOps Engineer</span>
                 </h3>
-                <p className="text-stone-500 italic mb-1">April 2023 – December 2025</p>
-                <p className="text-stone-500 text-sm mb-3">Security Clearance: Secret (Active)</p>
-                <ul className="text-stone-700 space-y-2">
-                  <li>• Implemented an IaC-managed, multi-cluster MLOps platform on AWS GovCloud (ROOF AI project) using KServe for scalable inference and Karpenter for resource optimization — cut costs by 20% and reduced time-to-production for large-scale model deployment</li>
-                  <li>• Built and maintained a pipeline for STIG-hardened containers used in model deployment and data pipelining</li>
-                  <li>• Spearheaded GitOps pipelines optimizing end-to-end container image testing, building, and releasing</li>
-                  <li>• Architected and maintained IaC for an EKS-hosted Jenkins CI/CD instance, using GitHub Actions to manage and deploy the IaC state</li>
-                  <li>• Mentored the aiSSEMBLE squad in DevOps and MLOps best practices critical to production deployment of AI systems</li>
+                <p className="text-stone-500 italic mb-3">April 2023 – December 2025</p>
+                <ul className="text-stone-700 space-y-2 list-disc pl-5 marker:text-stone-400">
+                  <li>Architected an agentic contract co-authoring platform (Python, FastAPI, pydantic-ai, open-weight LLMs); domain knowledge graphs tie contract provisions to outcome-based milestones and drive context-aware document rewriting</li>
+                  <li>Architected an IaC-managed multi-cluster MLOps platform on AWS GovCloud using KServe for inference and Karpenter for GPU node right-sizing; cut infrastructure costs 20% and shortened time-to-production for large model deployments</li>
+                  <li>Designed GitOps pipelines (ArgoCD, Jenkins) for container image testing, building, and release, and delivered STIG-hardened container frameworks that enforce security and compliance on EKS</li>
+                  <li>Built and maintained IaC for an EKS-hosted Jenkins CI/CD instance, with GitHub Actions managing and deploying the IaC state</li>
+                  <li>Mentored cross-functional squads (aiSSEMBLE) on MLOps, CI/CD design, and turning open-source GenAI research into production microservices</li>
                 </ul>
               </div>
 
               <div className="border-l-4 border-amber-500 pl-6">
                 <h3 className="text-xl font-bold text-stone-900">
-                  Collibra Inc — <span className="text-amber-700">MLOps Engineer</span>
+                  Collibra · <span className="text-amber-700">MLOps Engineer</span>
                 </h3>
                 <p className="text-stone-500 italic mb-3">December 2021 – April 2023</p>
-                <ul className="text-stone-700 space-y-2">
-                  <li>• Built and maintained CI/CD pipelines via Jenkins to run Terraform code standing up multi-node clusters handling hundreds of machine learning models</li>
-                  <li>• Implemented a Kubeflow environment via Helm and deployed multiple end-to-end ML use cases; integrated Airflow for ETL and model training data pipelines</li>
-                  <li>• Developed and maintained an asset recommender model deployment pipeline using OpenSearch, FastAPI, and FAISS</li>
-                  <li>• Maintained a FedRAMP EKS environment, updating container images for CVE compliance and keeping cluster nodes rotated and current</li>
-                  <li>• Mentored sales teams on ML platform capabilities and onboarded/coached 2 junior engineers over the course of a year</li>
+                <ul className="text-stone-700 space-y-2 list-disc pl-5 marker:text-stone-400">
+                  <li>Built Jenkins CI/CD pipelines that ran Terraform to stand up multi-node clusters serving hundreds of ML models, build custom container images, and automate code pipelines</li>
+                  <li>Deployed Kubeflow via Helm and delivered several end-to-end ML use cases; integrated Apache Airflow for ETL and feature-engineering pipelines</li>
+                  <li>Built an enterprise asset recommender on OpenSearch, FAISS, and FastAPI for real-time similarity search over high-dimensional data</li>
+                  <li>Built evaluation, logging, and monitoring pipelines (CloudWatch, Lambda) for latency, uptime, and drift; set SLOs and SLAs, alerting, and automated retraining schedules</li>
+                  <li>Maintained a FedRAMP AWS EKS environment by patching container images against CVE reports and rotating nodes; onboarded and mentored junior engineers and technical sales staff</li>
                 </ul>
               </div>
 
               <div className="border-l-4 border-amber-500 pl-6">
                 <h3 className="text-xl font-bold text-stone-900">
-                  SAS Institute — <span className="text-amber-700">Solutions Architect</span>
+                  SAS Institute · <span className="text-amber-700">Solutions Architect</span>
                 </h3>
                 <p className="text-stone-500 italic mb-3">July 2019 – December 2021</p>
-                <ul className="text-stone-700 space-y-2">
-                  <li>• Built standalone MLOps training environments on Azure for hundreds of customers and internal employees; used Terraform to deploy GCP/AWS microservice applications at scale on Kubernetes</li>
-                  <li>• Deployed cloud governance automation with Cloud Custodian across internal AWS, Azure, and GCP accounts; used Prometheus, Grafana, and Thanos to monitor Kubernetes workloads</li>
-                  <li>• Integrated ML models via APIs into CI/CD processes for training, deploying, and retraining</li>
-                  <li>• Mentored MLOps efforts across the LATAM/North America regions and guided yearly intern cohorts through onboarding and project delivery</li>
+                <ul className="text-stone-700 space-y-2 list-disc pl-5 marker:text-stone-400">
+                  <li>Built Azure-based MLOps training environments and courses for hundreds of customers and employees</li>
+                  <li>Used Terraform and Kubernetes to deploy GCP and AWS microservice applications for hundreds of users, monitored with Prometheus, Grafana, and Thanos</li>
+                  <li>Deployed Cloud Custodian governance across internal AWS, Azure, and GCP accounts to enforce policy and control cost</li>
+                  <li>Integrated ML models through APIs to set up CI/CD for training, deployment, and retraining</li>
+                  <li>Mentored MLOps work across LATAM and North America, and ran two intern cohorts</li>
                 </ul>
               </div>
 
               <div className="border-l-4 border-stone-300 pl-6">
                 <h3 className="text-xl font-bold text-stone-900">
-                  North Carolina State University — <span className="text-stone-600">Course Manager</span>
+                  North Carolina State University · <span className="text-stone-600">Course Manager</span>
                 </h3>
                 <p className="text-stone-500 italic mb-3">April 2019 – July 2021</p>
-                <ul className="text-stone-700 space-y-2">
-                  <li>• Managed MBA courses covering Data Driven Managerial Decision Making</li>
-                  <li>• Created learning resources using Python, R, and LaTeX</li>
+                <ul className="text-stone-700 space-y-2 list-disc pl-5 marker:text-stone-400">
+                  <li>Managed MBA courses in data-driven decision making; built learning resources and homework solutions in LaTeX, Python, and R</li>
                 </ul>
               </div>
 
               <div className="border-l-4 border-stone-300 pl-6">
                 <h3 className="text-xl font-bold text-stone-900">
-                  Lawrence Livermore National Laboratories — <span className="text-stone-600">Data Scientist (Capstone)</span>
+                  Lawrence Livermore National Laboratory · <span className="text-stone-600">Data Scientist (Capstone)</span>
                 </h3>
                 <p className="text-stone-500 italic mb-3">November 2018 – May 2019</p>
-                <ul className="text-stone-700 space-y-2">
-                  <li>• Built CNNs using TensorFlow for topographic fusion image parameter prediction</li>
-                  <li>• Deployed GAN and CNN models using Docker containers for VR simulator applications</li>
+                <ul className="text-stone-700 space-y-2 list-disc pl-5 marker:text-stone-400">
+                  <li>Built TensorFlow CNN and GAN models to predict parameters from fusion images; deployed models in Docker containers for a VR simulator</li>
                 </ul>
               </div>
             </div>
@@ -149,12 +154,14 @@ export default function Resume() {
             </h2>
             <div className="bg-white rounded-xl p-6 border border-stone-200">
               <h3 className="text-xl font-bold text-stone-900">
-                Brigham Young University — <span className="text-amber-700">Applied Statistics and Analytics</span>
+                Brigham Young University · <span className="text-amber-700">Applied Statistics and Analytics</span>
               </h3>
               <p className="text-stone-500 italic mb-3">2015 – 2019</p>
               <p className="text-stone-700">
-                <strong>Relevant Coursework:</strong> Bayesian Statistics, Machine Learning, Deep Learning,
-                Computer Vision, NLP, Time Series Analysis, MCMC Sampling and Modeling
+                <strong>Relevant Coursework:</strong> Machine Learning, Deep Learning, NLP, Computer Vision, Bayesian Statistics
+              </p>
+              <p className="text-stone-700 mt-2">
+                <strong>Activities:</strong> President, BYU Data Science Club · Volunteer missionary, The Church of Jesus Christ of Latter-day Saints, Japan
               </p>
             </div>
           </section>
@@ -164,81 +171,93 @@ export default function Resume() {
             <h2 className="text-3xl font-bold text-stone-900 mb-8 font-serif border-b-2 border-stone-200 pb-2">
               Technical Skills
             </h2>
-            <div className="grid md:grid-cols-2 gap-6">
-              <div className="space-y-4">
-                <div className="bg-white rounded-lg p-4 border border-stone-200">
-                  <h4 className="font-semibold text-stone-900 mb-2 text-sm uppercase tracking-wide text-amber-700">Languages</h4>
-                  <div className="flex flex-wrap gap-2">
-                    {['Python', 'R', 'JavaScript', 'TypeScript', 'SQL', 'Bash'].map(s => (
-                      <span key={s} className="bg-stone-100 text-stone-700 px-2 py-0.5 rounded text-sm border border-stone-200">{s}</span>
-                    ))}
-                  </div>
-                </div>
-                <div className="bg-white rounded-lg p-4 border border-stone-200">
-                  <h4 className="font-semibold text-stone-900 mb-2 text-sm uppercase tracking-wide text-amber-700">Cloud Platforms</h4>
-                  <div className="flex flex-wrap gap-2">
-                    {['AWS', 'GCP', 'Azure'].map(s => (
-                      <span key={s} className="bg-stone-100 text-stone-700 px-2 py-0.5 rounded text-sm border border-stone-200">{s}</span>
-                    ))}
-                  </div>
-                </div>
-                <div className="bg-white rounded-lg p-4 border border-stone-200">
-                  <h4 className="font-semibold text-stone-900 mb-2 text-sm uppercase tracking-wide text-amber-700">ML / AI</h4>
-                  <div className="flex flex-wrap gap-2">
-                    {['Langchain', 'LlamaIndex', 'PyTorch', 'Hugging Face', 'TensorFlow', 'vLLM', 'KServe'].map(s => (
-                      <span key={s} className="bg-amber-50 text-amber-800 px-2 py-0.5 rounded text-sm border border-amber-200">{s}</span>
-                    ))}
-                  </div>
-                </div>
-                <div className="bg-white rounded-lg p-4 border border-stone-200">
-                  <h4 className="font-semibold text-stone-900 mb-2 text-sm uppercase tracking-wide text-amber-700">Vector Databases</h4>
-                  <div className="flex flex-wrap gap-2">
-                    {['Pinecone', 'Chroma', 'Vespa'].map(s => (
-                      <span key={s} className="bg-stone-100 text-stone-700 px-2 py-0.5 rounded text-sm border border-stone-200">{s}</span>
-                    ))}
-                  </div>
-                </div>
-                <div className="bg-white rounded-lg p-4 border border-stone-200">
-                  <h4 className="font-semibold text-stone-900 mb-2 text-sm uppercase tracking-wide text-amber-700">MLOps Orchestration</h4>
-                  <div className="flex flex-wrap gap-2">
-                    {['Kubeflow', 'Metaflow', 'MLflow', 'Airflow'].map(s => (
-                      <span key={s} className="bg-amber-50 text-amber-800 px-2 py-0.5 rounded text-sm border border-amber-200">{s}</span>
-                    ))}
-                  </div>
+            <div className="grid md:grid-cols-2 gap-4">
+              <div className="bg-white rounded-lg p-4 border border-stone-200">
+                <h4 className="font-semibold mb-2 text-sm uppercase tracking-wide text-amber-700">LLM &amp; Agents</h4>
+                <div className="flex flex-wrap gap-2">
+                  {['Agentic AI', 'Agent harness engineering', 'Multi-agent orchestration', 'RAG', 'GraphRAG', 'Knowledge graphs', 'Tool calling', 'pydantic-ai', 'pydantic-graph', 'LangChain', 'LlamaIndex', 'Hugging Face', 'Guardrails', 'Human-in-the-loop', 'Fine-tuning (LoRA)', 'LLMOps'].map(s => (
+                    <span key={s} className="bg-amber-50 text-amber-800 px-2 py-0.5 rounded text-sm border border-amber-200">{s}</span>
+                  ))}
                 </div>
               </div>
-              <div className="space-y-4">
-                <div className="bg-white rounded-lg p-4 border border-stone-200">
-                  <h4 className="font-semibold text-stone-900 mb-2 text-sm uppercase tracking-wide text-amber-700">Infrastructure</h4>
-                  <div className="flex flex-wrap gap-2">
-                    {['Docker', 'Kubernetes', 'Terraform', 'Crossplane', 'Helm', 'Kustomize'].map(s => (
-                      <span key={s} className="bg-amber-50 text-amber-800 px-2 py-0.5 rounded text-sm border border-amber-200">{s}</span>
-                    ))}
-                  </div>
+              <div className="bg-white rounded-lg p-4 border border-stone-200">
+                <h4 className="font-semibold mb-2 text-sm uppercase tracking-wide text-amber-700">Evaluation &amp; Interpretability</h4>
+                <div className="flex flex-wrap gap-2">
+                  {['LLM-as-judge', 'Agent evaluation', 'Ragas', 'Mechanistic interpretability', 'Activation steering', 'Explainability', 'NIST AI RMF'].map(s => (
+                    <span key={s} className="bg-amber-50 text-amber-800 px-2 py-0.5 rounded text-sm border border-amber-200">{s}</span>
+                  ))}
                 </div>
-                <div className="bg-white rounded-lg p-4 border border-stone-200">
-                  <h4 className="font-semibold text-stone-900 mb-2 text-sm uppercase tracking-wide text-amber-700">DevOps</h4>
-                  <div className="flex flex-wrap gap-2">
-                    {['Jenkins', 'ArgoCD', 'FluxCD', 'Git', 'Linux'].map(s => (
-                      <span key={s} className="bg-stone-100 text-stone-700 px-2 py-0.5 rounded text-sm border border-stone-200">{s}</span>
-                    ))}
-                  </div>
+              </div>
+              <div className="bg-white rounded-lg p-4 border border-stone-200">
+                <h4 className="font-semibold mb-2 text-sm uppercase tracking-wide text-amber-700">Retrieval</h4>
+                <div className="flex flex-wrap gap-2">
+                  {['Vector search', 'Embeddings', 'Reranking', 'Hybrid search', 'OpenSearch', 'FAISS'].map(s => (
+                    <span key={s} className="bg-stone-100 text-stone-700 px-2 py-0.5 rounded text-sm border border-stone-200">{s}</span>
+                  ))}
                 </div>
-                <div className="bg-white rounded-lg p-4 border border-stone-200">
-                  <h4 className="font-semibold text-stone-900 mb-2 text-sm uppercase tracking-wide text-amber-700">Web Development</h4>
-                  <div className="flex flex-wrap gap-2">
-                    {['Next.js', 'React', 'Vue', 'FastAPI'].map(s => (
-                      <span key={s} className="bg-stone-100 text-stone-700 px-2 py-0.5 rounded text-sm border border-stone-200">{s}</span>
-                    ))}
-                  </div>
+              </div>
+              <div className="bg-white rounded-lg p-4 border border-stone-200">
+                <h4 className="font-semibold mb-2 text-sm uppercase tracking-wide text-amber-700">ML &amp; Data</h4>
+                <div className="flex flex-wrap gap-2">
+                  {['Python', 'PyTorch', 'Transformers', 'bitsandbytes', 'spaCy / NER', 'PyMC', 'scikit-learn', 'R', 'SQL'].map(s => (
+                    <span key={s} className="bg-stone-100 text-stone-700 px-2 py-0.5 rounded text-sm border border-stone-200">{s}</span>
+                  ))}
                 </div>
-                <div className="bg-white rounded-lg p-4 border border-stone-200">
-                  <h4 className="font-semibold text-stone-900 mb-2 text-sm uppercase tracking-wide text-amber-700">Monitoring</h4>
-                  <div className="flex flex-wrap gap-2">
-                    {['Prometheus', 'Grafana', 'CloudWatch', 'Opik', 'Ragas'].map(s => (
-                      <span key={s} className="bg-stone-100 text-stone-700 px-2 py-0.5 rounded text-sm border border-stone-200">{s}</span>
-                    ))}
-                  </div>
+              </div>
+              <div className="bg-white rounded-lg p-4 border border-stone-200">
+                <h4 className="font-semibold mb-2 text-sm uppercase tracking-wide text-amber-700">GPU &amp; Serving</h4>
+                <div className="flex flex-wrap gap-2">
+                  {['NVIDIA CUDA', 'AMD ROCm', 'KServe', 'Karpenter'].map(s => (
+                    <span key={s} className="bg-amber-50 text-amber-800 px-2 py-0.5 rounded text-sm border border-amber-200">{s}</span>
+                  ))}
+                </div>
+              </div>
+              <div className="bg-white rounded-lg p-4 border border-stone-200">
+                <h4 className="font-semibold mb-2 text-sm uppercase tracking-wide text-amber-700">Backend</h4>
+                <div className="flex flex-wrap gap-2">
+                  {['FastAPI', 'Next.js', 'TypeScript', 'PostgreSQL + Apache AGE', 'Alembic', 'MongoDB', 'MySQL'].map(s => (
+                    <span key={s} className="bg-stone-100 text-stone-700 px-2 py-0.5 rounded text-sm border border-stone-200">{s}</span>
+                  ))}
+                </div>
+              </div>
+              <div className="bg-white rounded-lg p-4 border border-stone-200">
+                <h4 className="font-semibold mb-2 text-sm uppercase tracking-wide text-amber-700">Cloud &amp; Infrastructure</h4>
+                <div className="flex flex-wrap gap-2">
+                  {['AWS (GovCloud, EKS)', 'OCI (OKE)', 'GCP', 'Azure', 'Terraform', 'Terragrunt', 'Crossplane'].map(s => (
+                    <span key={s} className="bg-stone-100 text-stone-700 px-2 py-0.5 rounded text-sm border border-stone-200">{s}</span>
+                  ))}
+                </div>
+              </div>
+              <div className="bg-white rounded-lg p-4 border border-stone-200">
+                <h4 className="font-semibold mb-2 text-sm uppercase tracking-wide text-amber-700">Delivery</h4>
+                <div className="flex flex-wrap gap-2">
+                  {['Kubernetes', 'Helm', 'Kustomize', 'ArgoCD', 'FluxCD', 'GitLab CI', 'GitHub Actions', 'Jenkins', 'Docker', 'containerd'].map(s => (
+                    <span key={s} className="bg-amber-50 text-amber-800 px-2 py-0.5 rounded text-sm border border-amber-200">{s}</span>
+                  ))}
+                </div>
+              </div>
+              <div className="bg-white rounded-lg p-4 border border-stone-200">
+                <h4 className="font-semibold mb-2 text-sm uppercase tracking-wide text-amber-700">MLOps</h4>
+                <div className="flex flex-wrap gap-2">
+                  {['Kubeflow', 'Metaflow', 'MLflow', 'Airflow'].map(s => (
+                    <span key={s} className="bg-stone-100 text-stone-700 px-2 py-0.5 rounded text-sm border border-stone-200">{s}</span>
+                  ))}
+                </div>
+              </div>
+              <div className="bg-white rounded-lg p-4 border border-stone-200">
+                <h4 className="font-semibold mb-2 text-sm uppercase tracking-wide text-amber-700">Observability</h4>
+                <div className="flex flex-wrap gap-2">
+                  {['Prometheus', 'Grafana', 'Thanos', 'CloudWatch'].map(s => (
+                    <span key={s} className="bg-stone-100 text-stone-700 px-2 py-0.5 rounded text-sm border border-stone-200">{s}</span>
+                  ))}
+                </div>
+              </div>
+              <div className="bg-white rounded-lg p-4 border border-stone-200">
+                <h4 className="font-semibold mb-2 text-sm uppercase tracking-wide text-amber-700">Security &amp; Compliance</h4>
+                <div className="flex flex-wrap gap-2">
+                  {['FIPS', 'STIG', 'Chainguard images', 'FedRAMP', 'Air-gapped deployment', 'Keycloak / JWT'].map(s => (
+                    <span key={s} className="bg-amber-50 text-amber-800 px-2 py-0.5 rounded text-sm border border-amber-200">{s}</span>
+                  ))}
                 </div>
               </div>
             </div>
@@ -250,7 +269,7 @@ export default function Resume() {
               Certifications
             </h2>
             <div className="grid md:grid-cols-2 gap-4">
-              {['AWS ML Specialty', 'GCP Associate Cloud Engineer', 'Certified Kubernetes Administrator', 'Azure Fundamentals (AZ-900)'].map((cert) => (
+              {['AWS ML Specialty', 'Certified Kubernetes Administrator', 'GCP Associate Cloud Engineer', 'Azure Fundamentals (AZ-900)'].map((cert) => (
                 <div key={cert} className="flex items-center space-x-3 bg-white rounded-lg p-4 border border-stone-200">
                   <div className="w-2 h-2 bg-amber-500 rounded-full flex-shrink-0"></div>
                   <span className="text-stone-700 font-medium">{cert}</span>
@@ -265,15 +284,23 @@ export default function Resume() {
               Personal Projects
             </h2>
             <div className="space-y-6">
-              <div className="bg-white rounded-xl p-6 border border-stone-200 hover:border-amber-300 hover:shadow-sm transition-all">
-                <h3 className="text-xl font-bold text-stone-900 mb-2">ChatBom.AI</h3>
+              <div className="bg-white rounded-xl p-6 border border-stone-200">
+                <h3 className="text-xl font-bold text-stone-900 mb-2">
+                  <a href="https://chatbom.ai" target="_blank" rel="noopener noreferrer" className="hover:text-amber-700 hover:underline">
+                    ChatBom.AI ↗
+                  </a>
+                </h3>
                 <p className="text-stone-700">
                   RAG web application leveraging a large embedded text corpus using Langchain,
                   Next.js, React, and Pinecone for intelligent document querying and conversation.
                 </p>
               </div>
-              <div className="bg-white rounded-xl p-6 border border-stone-200 hover:border-amber-300 hover:shadow-sm transition-all">
-                <h3 className="text-xl font-bold text-stone-900 mb-2">RoastMyCV</h3>
+              <div className="bg-white rounded-xl p-6 border border-stone-200">
+                <h3 className="text-xl font-bold text-stone-900 mb-2">
+                  <a href="https://roastmycv.app" target="_blank" rel="noopener noreferrer" className="hover:text-amber-700 hover:underline">
+                    RoastMyCV ↗
+                  </a>
+                </h3>
                 <p className="text-stone-700">
                   AI-powered resume critiquing tool providing personalized feedback using
                   generative AI, Langchain, Next.js, and React to help job seekers improve their resumes.
@@ -282,18 +309,6 @@ export default function Resume() {
             </div>
           </section>
 
-          {/* Call to Action */}
-          <div className="text-center bg-amber-50 rounded-xl p-8 border border-amber-200">
-            <p className="text-lg text-stone-700 mb-4">
-              Interested in working together or want to learn more?
-            </p>
-            <a
-              href="/connect"
-              className="inline-block bg-amber-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-amber-700 transition-colors"
-            >
-              Let&apos;s Connect! →
-            </a>
-          </div>
         </div>
       </div>
     </div>
