@@ -7,14 +7,14 @@ const links = [
 
 export default function Footer() {
   return (
-    <footer className="border-t border-stone-200 py-8 text-sm text-stone-500">
-      <div className="container mx-auto px-4 max-w-2xl flex flex-wrap justify-between gap-4">
-        <nav className="flex gap-4">
+    <footer className="bg-brand text-paper/75 py-10">
+      <div className="mx-auto max-w-5xl px-4 sm:px-6 flex flex-wrap justify-between gap-4">
+        <nav className="flex gap-6">
           {links.map(({ href, label }) => (
             <a
               key={label}
               href={href}
-              className="hover:text-amber-700"
+              className="font-semibold hover:text-highlight"
               {...(href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
             >
               {label}
