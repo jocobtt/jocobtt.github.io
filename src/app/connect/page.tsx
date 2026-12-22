@@ -14,9 +14,9 @@ export default function Connect() {
   return (
     <>
       <meta httpEquiv="refresh" content="0; url=/about/" />
-      <div className="container mx-auto px-4 py-12 max-w-2xl text-stone-600">
+      <div className="mx-auto max-w-5xl px-4 sm:px-6 py-20 text-lg">
         Contact info has moved to{' '}
-        <Link href="/about/" className="text-amber-700 underline underline-offset-4 hover:text-amber-900">
+        <Link href="/about/" className="link">
           the About page
         </Link>
         .

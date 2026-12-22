@@ -1,22 +1,66 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 
-:root {
-  --background: #fafaf9;
-  --foreground: #1c1917;
+/* Site palette: change the colours here */
+@theme {
+  --color-brand: #1d35c4;
+  --color-paper: #ffffff;
+  --color-ink: #0f1222;
+  --color-muted: #565d73;
+  --color-line: #dde0ec;
+  --color-contour: #7f93e0;
+  --color-link: #1d35c4;
+  --color-route: #e0245e;
+  --color-highlight: #ffd23f;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-overpass), system-ui, sans-serif;
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-geist-sans), system-ui, sans-serif;
+@layer base {
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+  }
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+  :focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 3px;
+  }
+  ::selection {
+    background: var(--color-highlight);
+    color: var(--color-ink);
+  }
+}
+
+@layer components {
+  .link {
+    color: var(--color-link);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+  }
+  .link:hover {
+    text-decoration-thickness: 3px;
+  }
+  /* A painted trail blaze, used to mark section headings */
+  .blaze {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .blaze::before {
+    content: "";
+    width: 0.5rem;
+    height: 1.4rem;
+    flex-shrink: 0;
+    background: var(--color-highlight);
+    border-radius: 2px;
+  }
 }
 
 /* Print styles for the resume page (Cmd+P / Save as PDF) */
@@ -26,34 +70,24 @@ body {
 }
 
 @media print {
+  /* Sizes are in rem, so this scales the whole resume down */
+  html {
+    font-size: 10.5px;
+  }
+  body {
+    background: #fff;
+  }
   body > nav,
   body > footer {
     display: none;
   }
-  body,
-  .resume {
-    background: #fff;
-    font-size: 10.5px;
+  .blaze::before {
+    display: none;
   }
-  .resume > div {
-    padding-top: 0;
-    padding-bottom: 0;
+  h2, h3 {
+    break-after: avoid;
   }
-  .resume h1 { font-size: 26px; margin-bottom: 2px; }
-  .resume h2 { font-size: 15px; margin-bottom: 8px; padding-bottom: 2px; }
-  .resume h3 { font-size: 12px; }
-  .resume p, .resume li, .resume span { font-size: 10.5px; line-height: 1.35; }
-  .resume .text-lg { font-size: inherit; }
-  .resume .text-2xl { font-size: 14px; }
-  .resume section { margin-bottom: 10px; }
-  .resume .mb-12 { margin-bottom: 10px; }
-  .resume .mb-8, .resume .mb-6 { margin-bottom: 6px; }
-  .resume .space-y-8 > * + * { margin-top: 10px; }
-  .resume .space-y-6 > * + * { margin-top: 6px; }
-  .resume .gap-2 { gap: 3px; }
-  .resume .gap-4 { gap: 6px; }
-  .resume .py-0\.5 { padding-top: 0; padding-bottom: 0; }
-  .resume .mt-6 { margin-top: 4px; }
-  .resume ul { margin-top: 2px; }
-  .resume .bg-white { border: 0; padding: 0; }
+  li {
+    break-inside: avoid;
+  }
 }
